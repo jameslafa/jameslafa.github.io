@@ -27,8 +27,8 @@ function renderTimelineEntry(entry) {
   const category = entry.category || 'work';
   const printableAttr = entry.printable === false ? ' data-printable="false"' : '';
 
-  if (entry.type === 'wind-farm') {
-    // Skip wind farm animation for static HTML — it's purely decorative
+  if (entry.type === 'closing') {
+    // Skip the closing scene for static HTML: it only holds the contact button
     return '';
   }
 
@@ -124,14 +124,13 @@ function renderJourneySection() {
     .filter(html => html !== '')
     .join('\n    ');
 
-  return `<section class="timeline-section">
-      <button class="print-btn" title="${escapeHtml(en.labels.printResume)}" onclick="window.print()">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 6 2 18 2 18 9"></polyline>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-          <rect x="6" y="14" width="12" height="8"></rect>
-        </svg>
-      </button>
+  return `<section class="hero">
+      <div class="hero-content">
+        <h2 class="hero-title">${escapeHtml(en.hero.title)}</h2>
+        <p class="hero-subtitle">${escapeHtml(en.hero.subtitle)}</p>
+      </div>
+    </section>
+    <section class="timeline-section">
       <div class="timeline-container">
         <div class="timeline-line"></div>
         <div id="timeline-entries" class="timeline-entries">

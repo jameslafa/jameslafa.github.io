@@ -2,8 +2,9 @@
 const content = {
   en: {
     hero: {
-      title: "James Lafa",
-      subtitle: "",
+      title: "CTO & Engineering Leader in Berlin",
+      subtitle:
+        "I co-founded Back (acquired by Personio) and Dentolo (acquired by Zurich Insurance). I've been building software since 2004, and the teams behind it.",
     },
     footer: {
       text: "Built with ❤️ and vanilla JavaScript",
@@ -62,40 +63,43 @@ const content = {
           ],
         },
         {
-          name: "Hardware & Electronics",
-          items: [
-            {
-              name: "Electricity Fundamentals",
-              note: "Online course",
-            },
-            {
-              name: "Arduino",
-              note: "Tinkering home projects",
-            },
-          ],
-        },
-        {
           name: "Certifications & Licenses",
-          items: [
+          hasSubcategories: true,
+          subcategories: [
             {
-              name: "PSE2 - Advanced Team First Aid Level 2",
-              note: "Red Cross volunteer paramedic for Pompiers de Paris, 2008-2012",
+              name: "Emergency Response",
+              items: [
+                {
+                  name: "PSE2 - Advanced Team First Aid Level 2",
+                  note: "Red Cross volunteer paramedic for Pompiers de Paris, 2008-2012",
+                },
+                {
+                  name: "Emergency Response Vehicle Driver",
+                  note: "As Red Cross volunteer paramedic for Pompiers de Paris, 2008-2012",
+                },
+              ],
             },
             {
-              name: "Emergency Response Vehicle Driver",
-              note: "As Red Cross volunteer paramedic for Pompiers de Paris, 2008-2012",
+              name: "Driving Licenses",
+              items: [
+                {
+                  name: "Driver's License B",
+                  note: null,
+                },
+                {
+                  name: "Motorcycle License A",
+                  note: null,
+                },
+              ],
             },
             {
-              name: "Driver's License B",
-              note: null,
-            },
-            {
-              name: "Motorcycle License A",
-              note: null,
-            },
-            {
-              name: "KLEVER Card",
-              note: "Lead Climbing Certification",
+              name: "Climbing",
+              items: [
+                {
+                  name: "KLEVER Card",
+                  note: "Lead Climbing Certification",
+                },
+              ],
             },
           ],
         },
@@ -123,8 +127,8 @@ const content = {
           name: "German",
           flag: "🇩🇪",
           level: "Intermediate",
-          proficiency: 45,
-          note: "A2/B1 - Actively learning",
+          proficiency: 50,
+          note: "B1 - Intensive class in progress",
         },
         {
           name: "Polish",
@@ -330,15 +334,16 @@ const content = {
       },
       {
         year: "Ready when you are,",
-        type: "wind-farm",
+        type: "closing",
         category: "work",
       },
     ],
   },
   de: {
     hero: {
-      title: "James Lafa",
-      subtitle: "",
+      title: "CTO & Engineering Leader in Berlin",
+      subtitle:
+        "Ich habe Back (von Personio übernommen) und Dentolo (von der Zurich Versicherung übernommen) mitgegründet. Seit 2004 entwickle ich Software und baue die Teams dahinter auf.",
     },
     footer: {
       text: "Erstellt mit ❤️ und Vanilla JavaScript",
@@ -397,40 +402,43 @@ const content = {
           ],
         },
         {
-          name: "Hardware & Elektronik",
-          items: [
-            {
-              name: "Grundlagen der Elektrizität",
-              note: "Online-Kurs",
-            },
-            {
-              name: "Arduino",
-              note: "Bastelprojekte zu Hause",
-            },
-          ],
-        },
-        {
           name: "Zertifizierungen & Lizenzen",
-          items: [
+          hasSubcategories: true,
+          subcategories: [
             {
-              name: "PSE2 - Erweiterte Teamfähige Erste Hilfe Stufe 2",
-              note: "Ehrenamtlicher Rettungssanitäter des Roten Kreuzes bei Pompiers de Paris, 2008-2012",
+              name: "Rettungsdienst",
+              items: [
+                {
+                  name: "PSE2 - Erweiterte Teamfähige Erste Hilfe Stufe 2",
+                  note: "Ehrenamtlicher Rettungssanitäter des Roten Kreuzes bei Pompiers de Paris, 2008-2012",
+                },
+                {
+                  name: "Einsatzfahrzeug-Fahrer",
+                  note: "Als ehrenamtlicher Rettungssanitäter des Roten Kreuzes bei Pompiers de Paris, 2008-2012",
+                },
+              ],
             },
             {
-              name: "Einsatzfahrzeug-Fahrer",
-              note: "Als ehrenamtlicher Rettungssanitäter des Roten Kreuzes bei Pompiers de Paris, 2008-2012",
+              name: "Führerscheine",
+              items: [
+                {
+                  name: "Führerschein B",
+                  note: null,
+                },
+                {
+                  name: "Motorradführerschein A",
+                  note: null,
+                },
+              ],
             },
             {
-              name: "Führerschein B",
-              note: null,
-            },
-            {
-              name: "Motorradführerschein A",
-              note: null,
-            },
-            {
-              name: "KLEVER Card",
-              note: "Vorstiegs-Kletterschein",
+              name: "Klettern",
+              items: [
+                {
+                  name: "KLEVER Card",
+                  note: "Vorstiegs-Kletterschein",
+                },
+              ],
             },
           ],
         },
@@ -458,8 +466,8 @@ const content = {
           name: "Deutsch",
           flag: "🇩🇪",
           level: "Mittelstufe",
-          proficiency: 45,
-          note: "A2/B1 - Aktiv lernend",
+          proficiency: 50,
+          note: "B1 - Intensivkurs läuft",
         },
         {
           name: "Polnisch",
@@ -665,7 +673,7 @@ const content = {
       },
       {
         year: "Bereit, wenn Sie es sind,",
-        type: "wind-farm",
+        type: "closing",
         category: "work",
       },
     ],

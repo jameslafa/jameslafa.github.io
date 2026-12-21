@@ -13,7 +13,7 @@ Interactive timeline featuring my professional experience, skills, and language 
 - **Bilingual Support (EN/DE)**: Automatic language detection with manual override
 - **Interactive Timeline**: Journey through work experience and life milestones
 - **Responsive Design**: Mobile-first approach with hamburger navigation
-- **Smooth Animations**: Wind farm scene with hover interactions
+- **Illustrated Scenes**: Dolomites skyline at the top and bottom of the page
 - **Print-Friendly**: Optimized layout for resume printing
 
 ## Tech Stack

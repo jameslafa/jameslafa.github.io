@@ -193,7 +193,8 @@ function updateUILabels() {
     // Update contact button
     const contactBtn = document.getElementById('contact-btn');
     if (contactBtn) {
-        contactBtn.setAttribute('title', content[currentLang].labels.contactMe);
+        contactBtn.setAttribute('aria-label', content[currentLang].labels.contactMe);
+        contactBtn.querySelector('.contact-btn-label').textContent = content[currentLang].labels.contactMe;
     }
 
     // Update mobile menu close button if it exists
@@ -326,23 +327,48 @@ function renderSection(section) {
 }
 
 
+function renderHero(container) {
+    const { hero, labels } = content[currentLang];
+    const section = document.createElement('section');
+    section.className = 'hero';
+    section.innerHTML = `
+        <div class="hero-content">
+            <h2 class="hero-title"></h2>
+            <p class="hero-subtitle"></p>
+            <div class="hero-actions">
+                <button class="btn btn-primary hero-contact"></button>
+                <button class="btn print-btn"></button>
+            </div>
+        </div>
+    `;
+    section.querySelector('.hero-title').textContent = hero.title;
+    section.querySelector('.hero-subtitle').textContent = hero.subtitle;
+
+    const contactButton = section.querySelector('.hero-contact');
+    contactButton.textContent = labels.contactMe;
+    contactButton.addEventListener('click', openEmailClient);
+
+    const printButton = section.querySelector('.print-btn');
+    printButton.textContent = labels.printResume;
+    printButton.addEventListener('click', () => window.print());
+
+    container.appendChild(section);
+}
+
+
+function createSectionTitle(text) {
+    const title = document.createElement('h2');
+    title.className = 'section-title';
+    title.textContent = text;
+    return title;
+}
+
+
 function renderJourneySection(container) {
+    renderHero(container);
+
     const section = document.createElement('section');
     section.className = 'timeline-section';
-
-    // Add print button inside the section
-    const printButton = document.createElement('button');
-    printButton.className = 'print-btn';
-    printButton.title = content[currentLang].labels.printResume;
-    printButton.onclick = () => window.print();
-    printButton.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-        </svg>
-    `;
-    section.appendChild(printButton);
 
     const timelineContainer = document.createElement('div');
     timelineContainer.className = 'timeline-container';
@@ -363,9 +389,31 @@ function renderJourneySection(container) {
 }
 
 
+// Skill items are either a plain string or { name, note }
+function fillSkillItem(element, item) {
+    if (typeof item === 'string') {
+        element.textContent = item;
+        return;
+    }
+
+    const name = document.createElement('div');
+    name.className = 'skill-grid-item-name';
+    name.textContent = item.name;
+    element.appendChild(name);
+
+    if (item.note) {
+        const note = document.createElement('div');
+        note.className = 'skill-grid-item-note';
+        note.textContent = item.note;
+        element.appendChild(note);
+    }
+}
+
+
 function renderSkillsSection(container) {
     const section = document.createElement('section');
     section.className = 'content-section skills-section';
+    section.appendChild(createSectionTitle(content[currentLang].skills.title));
 
     // Create categories container
     if (content[currentLang].skills?.categories) {
@@ -403,7 +451,7 @@ function renderSkillsSection(container) {
                     subcategory.items.forEach(item => {
                         const listItem = document.createElement('li');
                         listItem.className = 'subcategory-item';
-                        listItem.textContent = item;
+                        fillSkillItem(listItem, item);
                         itemsList.appendChild(listItem);
                     });
 
@@ -422,22 +470,9 @@ function renderSkillsSection(container) {
                     gridItem.className = 'skill-grid-item';
 
                     if (typeof item === 'string') {
-                        // Simple string item
-                        gridItem.textContent = item;
-                    } else {
-                        // Object with name and note
-                        const itemName = document.createElement('div');
-                        itemName.className = 'skill-grid-item-name';
-                        itemName.textContent = item.name;
-                        gridItem.appendChild(itemName);
-
-                        if (item.note) {
-                            const itemNote = document.createElement('div');
-                            itemNote.className = 'skill-grid-item-note';
-                            itemNote.textContent = item.note;
-                            gridItem.appendChild(itemNote);
-                        }
+                        gridItem.classList.add('skill-chip');
                     }
+                    fillSkillItem(gridItem, item);
 
                     itemsGrid.appendChild(gridItem);
                 });
@@ -458,6 +493,7 @@ function renderSkillsSection(container) {
 function renderLanguagesSection(container) {
     const section = document.createElement('section');
     section.className = 'content-section languages-section';
+    section.appendChild(createSectionTitle(content[currentLang].languages.title));
 
     // Create language cards container
     if (content[currentLang].languages?.items) {
@@ -548,9 +584,9 @@ function createTimelineEntry(entry, index) {
         return createGroupEntry(entry, index);
     }
 
-    // Check if this is a wind farm entry
-    if (entry.type === 'wind-farm') {
-        return createWindFarmEntry(entry, index);
+    // Check if this is the closing scene
+    if (entry.type === 'closing') {
+        return createClosingEntry(entry);
     }
 
     // Regular event entry (with optional category)
@@ -648,229 +684,23 @@ function createTimelineEntry(entry, index) {
 }
 
 
-function createWindFarmEntry(entry, index) {
-    const category = entry.category || 'work';
+function createClosingEntry(entry) {
     const entryDiv = document.createElement('div');
-    entryDiv.className = `timeline-entry timeline-entry-wind-farm timeline-entry-${category}`;
+    entryDiv.className = 'timeline-entry timeline-entry-closing';
 
-    // Add printable attribute
-    if (entry.printable === false) {
-        entryDiv.dataset.printable = 'false';
-    }
+    const title = document.createElement('div');
+    title.className = 'closing-title';
+    title.textContent = entry.year;
 
-    // Create wrapper for year + button
-    const yearButtonWrapper = document.createElement('div');
-    yearButtonWrapper.className = 'wind-farm-year-wrapper';
-
-    // Year badge (now inside wrapper)
-    const year = document.createElement('span');
-    year.className = `timeline-year timeline-year-${category}`;
-    year.textContent = entry.year;
-
-    // Contact button
     const contactButton = document.createElement('button');
-    contactButton.className = 'wind-farm-contact-btn';
-    contactButton.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m2 7 10 6 10-6"/>
-        </svg>
-        <span>${content[currentLang].labels.contactButton}</span>
-    `;
+    contactButton.className = 'btn btn-primary';
+    contactButton.textContent = content[currentLang].labels.contactButton;
     contactButton.addEventListener('click', openEmailClient);
 
-    // Assemble wrapper
-    yearButtonWrapper.appendChild(year);
-    yearButtonWrapper.appendChild(contactButton);
-
-    // Create timeline dot
-    const dot = document.createElement('div');
-    dot.className = `timeline-dot timeline-dot-${category}`;
-
-    // Create wind farm container
-    const windFarmContainer = document.createElement('div');
-    windFarmContainer.className = 'wind-farm-container';
-
-    // Create clouds layer (behind turbines)
-    const cloudsLayer = document.createElement('div');
-    cloudsLayer.className = 'wind-farm-clouds';
-
-    for (let i = 0; i < 3; i++) {
-        const cloud = createCloud(i);
-        cloudsLayer.appendChild(cloud);
-    }
-    windFarmContainer.appendChild(cloudsLayer);
-
-    // Create turbines layer
-    const turbinesLayer = document.createElement('div');
-    turbinesLayer.className = 'wind-farm-turbines';
-
-    // Create 3 wind turbines
-    for (let i = 0; i < 3; i++) {
-        const turbine = createWindTurbine(i);
-        turbinesLayer.appendChild(turbine);
-    }
-    windFarmContainer.appendChild(turbinesLayer);
-
-    // Create wheat field at the bottom
-    const wheatField = document.createElement('div');
-    wheatField.className = 'wind-farm-wheat';
-
-    // Create multiple wheat stalks
-    for (let i = 0; i < 35; i++) {
-        const stalk = createWheatStalk(i);
-        wheatField.appendChild(stalk);
-    }
-
-    windFarmContainer.appendChild(wheatField);
-
-    // Assemble entry
-    entryDiv.appendChild(yearButtonWrapper);
-    entryDiv.appendChild(dot);
-    entryDiv.appendChild(windFarmContainer);
+    entryDiv.appendChild(title);
+    entryDiv.appendChild(contactButton);
 
     return entryDiv;
-}
-
-
-function createWindTurbine(index) {
-    const turbineWrapper = document.createElement('div');
-    turbineWrapper.className = `wind-turbine wind-turbine-${index + 1}`;
-
-    // Create SVG
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 100 200');
-    svg.setAttribute('class', 'wind-turbine-svg');
-
-    // Tower
-    const tower = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    tower.setAttribute('x', '47');
-    tower.setAttribute('y', '60');
-    tower.setAttribute('width', '6');
-    tower.setAttribute('height', '140');
-    tower.setAttribute('fill', '#94a3b8');
-    svg.appendChild(tower);
-
-    // Nacelle (hub)
-    const nacelle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    nacelle.setAttribute('cx', '50');
-    nacelle.setAttribute('cy', '60');
-    nacelle.setAttribute('r', '8');
-    nacelle.setAttribute('fill', '#64748b');
-    svg.appendChild(nacelle);
-
-    // Blades group (rotating)
-    const bladesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    bladesGroup.setAttribute('class', 'wind-turbine-blades');
-    bladesGroup.setAttribute('transform-origin', '50 60');
-
-    // Create 3 blades
-    for (let i = 0; i < 3; i++) {
-        const blade = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-        const angle = i * 120;
-        blade.setAttribute('cx', '50');
-        blade.setAttribute('cy', '35');
-        blade.setAttribute('rx', '3');
-        blade.setAttribute('ry', '25');
-        blade.setAttribute('fill', '#e2e8f0');
-        blade.setAttribute('transform', `rotate(${angle} 50 60)`);
-        bladesGroup.appendChild(blade);
-    }
-
-    svg.appendChild(bladesGroup);
-    turbineWrapper.appendChild(svg);
-
-    return turbineWrapper;
-}
-
-
-function createCloud(index) {
-    const cloudWrapper = document.createElement('div');
-    cloudWrapper.className = `wind-farm-cloud wind-farm-cloud-${index + 1}`;
-
-    // Create SVG cloud
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 100 50');
-    svg.setAttribute('class', 'cloud-svg');
-
-    // Cloud shape made of circles
-    const cloud = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    cloud.setAttribute('opacity', '0.4');
-    cloud.setAttribute('fill', '#e2e8f0');
-
-    // Main cloud body circles
-    const circles = [
-        { cx: 30, cy: 30, r: 15 },
-        { cx: 50, cy: 25, r: 18 },
-        { cx: 70, cy: 30, r: 15 },
-        { cx: 40, cy: 35, r: 12 },
-        { cx: 60, cy: 35, r: 12 },
-    ];
-
-    circles.forEach(c => {
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', c.cx);
-        circle.setAttribute('cy', c.cy);
-        circle.setAttribute('r', c.r);
-        cloud.appendChild(circle);
-    });
-
-    svg.appendChild(cloud);
-    cloudWrapper.appendChild(svg);
-
-    return cloudWrapper;
-}
-
-
-function createWheatStalk(index) {
-    const stalkWrapper = document.createElement('div');
-    stalkWrapper.className = `wheat-stalk wheat-stalk-${(index % 3) + 1}`;
-
-    // Random-ish positioning using index, keeping away from edges to avoid clipping
-    const rawPosition = (index * 3) % 100;
-    const leftPosition = 3 + (rawPosition * 0.94); // Map to 3-97% range
-    stalkWrapper.style.left = `${leftPosition}%`;
-
-    // Vary delay for more natural movement
-    stalkWrapper.style.animationDelay = `${(index * 0.15) % 2.5}s`;
-
-    // Create SVG stalk
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 12 45');
-    svg.setAttribute('class', 'wheat-stalk-svg');
-
-    // Stalk stem
-    const stem = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const variation = index % 3;
-    let stemPath;
-
-    if (variation === 0) {
-        stemPath = 'M6,45 L6,12 Q6,8 6,5';
-    } else if (variation === 1) {
-        stemPath = 'M6,45 L6,12 Q7,8 6,5';
-    } else {
-        stemPath = 'M6,45 L6,12 Q5,8 6,5';
-    }
-
-    stem.setAttribute('d', stemPath);
-    stem.setAttribute('stroke', 'currentColor');
-    stem.setAttribute('stroke-width', '1.5');
-    stem.setAttribute('fill', 'none');
-    svg.appendChild(stem);
-
-    // Wheat head (multiple grains)
-    for (let i = 0; i < 5; i++) {
-        const grain = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-        grain.setAttribute('cx', 6 + (i % 2 === 0 ? -2 : 2));
-        grain.setAttribute('cy', 5 + i * 2);
-        grain.setAttribute('rx', 2);
-        grain.setAttribute('ry', 3);
-        grain.setAttribute('fill', 'currentColor');
-        svg.appendChild(grain);
-    }
-
-    stalkWrapper.appendChild(svg);
-    return stalkWrapper;
 }
 
 
@@ -949,6 +779,7 @@ function createGroupEntry(entry, index) {
     // Combined expand button with item count
     const expandButton = document.createElement('button');
     expandButton.className = 'timeline-group-expand-btn';
+    expandButton.setAttribute('aria-expanded', entryDiv.dataset.expanded);
     const positionLabel = entry.items.length > 1
         ? content[currentLang].labels.positions
         : content[currentLang].labels.position;
@@ -981,9 +812,12 @@ function createGroupEntry(entry, index) {
     entryDiv.appendChild(contentWrapper);
 
     // Add click handler to toggle expansion
-    headerCard.addEventListener('click', () => {
+    headerCard.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+
         const isExpanded = entryDiv.dataset.expanded === 'true';
         entryDiv.dataset.expanded = isExpanded ? 'false' : 'true';
+        expandButton.setAttribute('aria-expanded', entryDiv.dataset.expanded);
 
         // Update button text
         const positionLabel = entry.items.length > 1
@@ -1071,53 +905,11 @@ function createGroupItemCard(item, index, category = 'work') {
 }
 
 
-function initWindFarmAnimations() {
-    const windFarmEntries = document.querySelectorAll('.timeline-entry-wind-farm');
-
-    windFarmEntries.forEach(entry => {
-        // Speed multiplier for hover (2x faster)
-        const SPEED_MULTIPLIER = 2;
-
-        // Get all animated elements
-        const animatedElements = [
-            entry.querySelector('.wind-turbine-1 .wind-turbine-blades'),
-            entry.querySelector('.wind-turbine-2 .wind-turbine-blades'),
-            entry.querySelector('.wind-turbine-3 .wind-turbine-blades'),
-            entry.querySelector('.wind-farm-cloud-1'),
-            entry.querySelector('.wind-farm-cloud-2'),
-            entry.querySelector('.wind-farm-cloud-3')
-        ].filter(el => el !== null);
-
-        // Function to change playback rate
-        function setPlaybackRate(rate) {
-            animatedElements.forEach(element => {
-                try {
-                    const animations = element.getAnimations();
-                    animations.forEach(animation => {
-                        animation.playbackRate = rate;
-                    });
-                } catch (e) {
-                    // Silently fail if animations API not available
-                }
-            });
-        }
-
-        entry.addEventListener('mouseenter', () => {
-            setPlaybackRate(SPEED_MULTIPLIER);
-        });
-
-        entry.addEventListener('mouseleave', () => {
-            setPlaybackRate(1);
-        });
-    });
-}
-
-
 function initScrollAnimations() {
     const entries = document.querySelectorAll('.timeline-entry');
 
     const observerOptions = {
-        threshold: 0.2,
+        threshold: 0.05,
         rootMargin: '0px 0px -50px 0px'
     };
 
@@ -1130,11 +922,9 @@ function initScrollAnimations() {
     }, observerOptions);
 
     entries.forEach(entry => {
+        entry.classList.add('reveal');
         observer.observe(entry);
     });
-
-    // Initialize wind farm animations after entries are visible
-    initWindFarmAnimations();
 }
 
 

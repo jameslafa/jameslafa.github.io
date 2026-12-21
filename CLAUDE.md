@@ -29,7 +29,6 @@
 - UI text (labels, buttons, navigation) must support EN/DE via content.js
 - Timeline entries, skills, languages sections - all need both translations
 - No personal data (emails, phone numbers) should ever be in plain text
-- All content data lives in content.js
 
 ## Security
 
@@ -42,10 +41,8 @@
 
 - Vanilla JavaScript (no frameworks)
 - CSS-based animations with minimal JS
-- Wind farm animation uses playbackRate API
-- Mobile-first responsive design (breakpoint at 768px)
-- Google Fonts (Outfit) for typography
 - No dependencies, no npm, no bundler
+- After changing English timeline content or its markup, run `node build.js` to refresh the pre-rendered HTML in index.html (build.js duplicates the markup in script.js)
 
 ## Design
 
@@ -56,15 +53,6 @@
 - Print-friendly layout
 - **IMPORTANT**: Always test changes on both desktop AND mobile views
 - Mobile breakpoint is at 768px - any CSS changes must work on both sides
-
-## Structure
-
-- index.html - Main HTML structure
-- script.js - Application logic and rendering
-- content.js - All content data (bilingual)
-- styles.css - All styling
-- favicon.svg - Site icon
-- images/ - Company logos and life event images
 
 ## Hosting
 
