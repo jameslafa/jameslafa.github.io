@@ -25,7 +25,6 @@ function escapeHtml(text) {
 
 function renderTimelineEntry(entry) {
   const category = entry.category || 'work';
-  const printableAttr = entry.printable === false ? ' data-printable="false"' : '';
 
   if (entry.type === 'closing') {
     // Skip the closing scene for static HTML: it only holds the contact button
@@ -47,7 +46,7 @@ function renderTimelineEntry(entry) {
     titleContainerInner = `<h2 class="timeline-title">${escapeHtml(entry.title)}</h2>${logoHtml}`;
   }
 
-  return `<div class="timeline-entry timeline-entry-${category}"${printableAttr}>
+  return `<div class="timeline-entry timeline-entry-${category}">
       <span class="timeline-year timeline-year-${category}">${escapeHtml(entry.year)}</span>
       <div class="timeline-dot timeline-dot-${category}"></div>
       <div class="timeline-card timeline-card-${category}">
@@ -61,7 +60,6 @@ function renderTimelineEntry(entry) {
 
 function renderGroupEntry(entry) {
   const category = entry.category || 'work';
-  const printableAttr = entry.printable === false ? ' data-printable="false"' : '';
 
   const logoHtml = entry.image
     ? `<img class="timeline-logo" src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.title)} logo" loading="lazy">`
@@ -101,7 +99,7 @@ function renderGroupEntry(entry) {
         </div>`;
   }).join('\n      ');
 
-  return `<div class="timeline-entry timeline-group-entry timeline-entry-${category}" data-expanded="false"${printableAttr}>
+  return `<div class="timeline-entry timeline-group-entry timeline-entry-${category}" data-expanded="false">
       <span class="timeline-year timeline-year-${category}">${escapeHtml(entry.year)}</span>
       <div class="timeline-dot timeline-dot-group timeline-dot-${category}"></div>
       <div class="timeline-group-content">

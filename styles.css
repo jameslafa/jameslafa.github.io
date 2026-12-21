@@ -924,254 +924,209 @@ body {
     }
 }
 
-/* Print */
-@media print {
-    /* Hide UI elements and non-printable entries */
-    .nav-buttons,
-    .hero,
-    .section-title,
-    .back-to-top,
-    .print-btn,
-    .main-nav,
-    .timeline-entry.timeline-entry-closing,
-    .timeline-entry[data-printable="false"] {
-        display: none !important;
-    }
-
-    /* Reset backgrounds and colors for print */
-    body {
-        background: white;
-        color: black;
-    }
-
-    /* Page setup */
-    @page {
-        margin: 1.5cm;
-        size: A4;
-    }
-
-    /* Main content */
-    .main-content {
-        padding: 0;
-        margin: 0;
-    }
-
-    .timeline-section {
-        padding: 20px 0;
-    }
-
-    /* Add header with name */
-    .timeline-section::before {
-        content: 'James Lafa';
-        display: block;
-        font-size: 24pt;
-        font-weight: bold;
-        color: black;
-        text-align: center;
-        margin-bottom: 5px;
-        line-height: 1.4;
-    }
-
-    /* Add URL below name */
-    .timeline-section::after {
-        content: 'https://jameslafa.github.io';
-        display: block;
-        font-size: 11pt;
-        font-weight: normal;
-        color: #666;
-        text-align: center;
-        margin-bottom: 20px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #333;
-    }
-
-    /* Timeline adjustments */
-    .timeline-container {
-        position: relative;
-    }
-
-    .timeline-line {
-        left: 30px;
-        width: 2px;
-        background: #333;
-        box-shadow: none;
-    }
-
-    .timeline-entries {
-        position: relative;
-    }
-
-    /* All entries in single column - use block layout */
-    .timeline-entry {
-        display: block !important;
-        justify-content: flex-start !important;
-        padding-left: 0 !important;
-        margin-bottom: 20px;
-        page-break-inside: avoid;
-    }
-
-    /* Hide dots and timeline line */
-    .timeline-dot,
-    .timeline-dot-life,
-    .timeline-dot-group {
-        display: none !important;
-    }
-
-    .timeline-line {
-        display: none !important;
-    }
-
-    /* Year positioning - above content, left aligned */
-    .timeline-entry .timeline-year,
-    .timeline-entry:nth-child(odd) .timeline-year,
-    .timeline-entry:nth-child(even) .timeline-year {
-        position: static !important;
-        display: block !important;
-        transform: none !important;
-        color: #666 !important;
-        font-size: 10pt;
-        font-weight: normal;
-        text-align: left !important;
-        margin: 0 0 3px 0 !important;
-        left: auto !important;
-        top: auto !important;
-        white-space: normal !important;
-    }
-
-    /* Remove card styling - make it look like paragraphs */
-    .timeline-card,
-    .timeline-card-life,
-    .timeline-card-work {
-        width: 100% !important;
-        margin: 0 !important;
-        background: transparent !important;
-        border: none !important;
-        border-radius: 0;
-        padding: 0;
-        box-shadow: none !important;
-    }
-
-    .timeline-card::before,
-    .timeline-card-life::before,
-    .timeline-group-header::after {
-        display: none !important;
-    }
-
-    /* Typography - resume style */
-    .timeline-title-container {
-        display: block;
-        margin-bottom: 3px;
-    }
-
-    .timeline-title {
-        color: black !important;
-        font-size: 12pt;
-        font-weight: bold;
-        margin: 0;
-        display: inline;
-    }
-
-    .timeline-subtitle {
-        color: #333 !important;
-        font-size: 10pt;
-        font-style: italic;
-        margin-bottom: 5px;
-        display: block;
-    }
-
-    .timeline-description {
-        color: #000 !important;
-        font-size: 10pt;
-        line-height: 1.5;
-        margin-bottom: 5px;
-        margin-left: 0;
-        text-align: justify;
-    }
-
-    .timeline-location {
-        color: #666 !important;
-        font-size: 9pt;
-        display: block;
-        margin-top: 3px;
-    }
-
-    .timeline-location::before {
-        content: "";
-    }
-
-    /* Hide logos */
-    .timeline-logo,
-    .timeline-logo-small {
-        display: none !important;
-    }
-
-    /* Group entries */
-    .timeline-group-entry {
-        display: block !important;
-        page-break-inside: auto !important;
-    }
-
-    .timeline-group-content {
-        width: 100% !important;
-        display: block !important;
-    }
-
-    .timeline-group-header {
-        cursor: default;
-        border: none !important;
-        background: transparent !important;
-        padding: 0 !important;
-        margin-bottom: 5px !important;
-    }
-
-    .timeline-group-summary {
-        color: #000 !important;
-        font-size: 10pt;
-        line-height: 1.5;
-        margin-bottom: 8px;
-        text-align: justify;
-    }
-
-    .timeline-group-expand-btn {
-        display: none !important;
-    }
-
-    /* Always show expanded items in print */
-    .timeline-group-items {
-        max-height: none !important;
-        opacity: 1 !important;
-        margin-top: 10px !important;
-        margin-left: 0 !important;
-        padding-left: 0 !important;
-        overflow: visible !important;
-        display: block !important;
-        gap: 0 !important;
-    }
-
-    .timeline-group-item-card {
-        background: transparent !important;
-        border: none !important;
-        padding: 0 !important;
-        margin-bottom: 12px !important;
-        page-break-inside: avoid;
-    }
-
-    .timeline-group-item-card::before {
-        display: none !important;
-    }
-
-    .timeline-title-small {
-        font-size: 11pt;
-    }
-
-    /* Remove link styling */
-    .timeline-link {
-        text-decoration: none;
-        color: inherit;
-        pointer-events: none;
-    }
-
-    .timeline-link::after {
+/* Print: only the resume built by renderPrintResume() */
+@media screen {
+    .print-resume {
         display: none;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 1.4cm 1.6cm;
+    }
+
+    .main-nav,
+    .main-content,
+    .back-to-top {
+        display: none;
+    }
+
+    body {
+        color: #1c2733;
+        font-size: 9.5pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .resume-name {
+        color: black;
+        font-size: 30pt;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+
+    .resume-title {
+        margin-top: 2pt;
+        color: #2f6699;
+        font-size: 13pt;
+        font-weight: 500;
+    }
+
+    .resume-email {
+        margin-top: 4pt;
+    }
+
+    .resume-contact {
+        color: #3c4a58;
+    }
+
+    .resume-summary {
+        margin-top: 10pt;
+        font-size: 11pt;
+    }
+
+    .resume-highlights {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14pt;
+        margin-top: 10pt;
+        line-height: 1.25;
+    }
+
+    .resume-highlight-value {
+        color: #2f6699;
+        font-size: 22pt;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+
+    .resume-section {
+        margin-top: 13pt;
+    }
+
+    .resume-section-title {
+        margin-bottom: 6pt;
+        padding-bottom: 2pt;
+        border-bottom: 0.75pt solid #b8c6d4;
+        color: #2f6699;
+        font-size: 12pt;
+        font-weight: 600;
+        break-after: avoid;
+    }
+
+    .resume-section-life .resume-section-title,
+    .resume-entry-life .resume-entry-role {
+        color: #23774a;
+    }
+
+    /* Logos sit in a left column that every entry reserves. A grid instead of positioning:
+       positioned elements are painted last, which scrambles the text order CV scanners read. */
+    .resume-entry {
+        display: grid;
+        grid-template-columns: 28pt minmax(0, 1fr);
+        column-gap: 12pt;
+        break-inside: avoid;
+    }
+
+    .resume-entry > * {
+        grid-column: 2;
+    }
+
+    .resume-entry-logo {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        margin-top: 2pt;
+        width: 28pt;
+        height: 28pt;
+        padding: 2pt;
+        object-fit: contain;
+        border: 0.75pt solid #d3dce5;
+        border-radius: 6pt;
+    }
+
+    .resume-entry + .resume-entry {
+        margin-top: 8pt;
+    }
+
+    .resume-entry-heading,
+    .resume-entry-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16pt;
+    }
+
+    .resume-entry-heading {
+        align-items: baseline;
+    }
+
+    .resume-entry-title {
+        color: black;
+        font-size: 11pt;
+        font-weight: 600;
+    }
+
+    .resume-entry-year {
+        flex: none;
+        color: #4b5a69;
+    }
+
+    .resume-entry-role {
+        color: #2f6699;
+        font-weight: 500;
+    }
+
+    .resume-entry-text {
+        margin-top: 1pt;
+    }
+
+    .resume-entry-items {
+        margin-top: 3pt;
+        list-style: none;
+    }
+
+    .resume-row {
+        display: grid;
+        grid-template-columns: 3.6cm 1fr;
+        gap: 10pt;
+        break-inside: avoid;
+    }
+
+    .resume-row-label {
+        font-size: inherit;
+        font-weight: 500;
+    }
+
+    .resume-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6pt;
+    }
+
+    .resume-tag {
+        padding: 2pt 8pt;
+        border: 0.75pt solid #2f6699;
+        border-radius: 5pt;
+        font-weight: 500;
+    }
+
+    .resume-languages {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14pt;
+        break-inside: avoid;
+    }
+
+    .resume-language {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .resume-language-bar {
+        order: -1;
+        height: 5pt;
+        margin-bottom: 4pt;
+        border: 0.75pt solid #2f6699;
+        border-radius: 3pt;
+        overflow: hidden;
+    }
+
+    .resume-language-fill {
+        height: 100%;
+        background: #2f6699;
     }
 }

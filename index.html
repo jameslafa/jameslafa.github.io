@@ -136,7 +136,7 @@
       <div class="timeline-container">
         <div class="timeline-line"></div>
         <div id="timeline-entries" class="timeline-entries">
-    <div class="timeline-entry timeline-entry-life" data-printable="false">
+    <div class="timeline-entry timeline-entry-life">
       <span class="timeline-year timeline-year-life">1982</span>
       <div class="timeline-dot timeline-dot-life"></div>
       <div class="timeline-card timeline-card-life">
@@ -213,7 +213,7 @@
         <div class="timeline-location">Paris, France</div>
       </div>
     </div>
-    <div class="timeline-entry timeline-entry-life" data-printable="false">
+    <div class="timeline-entry timeline-entry-life">
       <span class="timeline-year timeline-year-life">2012</span>
       <div class="timeline-dot timeline-dot-life"></div>
       <div class="timeline-card timeline-card-life">
@@ -309,6 +309,9 @@
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
+
+    <!-- Resume, filled by script.js only while printing -->
+    <div id="print-resume" class="print-resume"></div>
 
     <!-- Scripts -->
     <script src="content.js"></script>

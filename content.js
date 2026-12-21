@@ -6,6 +6,13 @@ const content = {
       subtitle:
         "I co-founded Back (acquired by Personio) and Dentolo (acquired by Zurich Insurance). I've been building software since 2004, and the teams behind it.",
     },
+    // Key figures at the top of the printed resume
+    highlights: [
+      { value: "3", label: "startups as CTO, all acquired" },
+      { value: "2", label: "companies co-founded" },
+      { value: "4", label: "engineering teams led at Personio" },
+      { value: "20+", label: "years building software" },
+    ],
     footer: {
       text: "Built with ❤️ and vanilla JavaScript",
     },
@@ -22,6 +29,9 @@ const content = {
       contactButton: "Let's make it happen!",
       closeMenu: "Close menu",
       printResume: "Print resume",
+      resume: "Resume",
+      experience: "Experience",
+      volunteeringEducation: "Volunteering & Education",
       toggleMenu: "Toggle menu",
       contactMe: "Contact me",
     },
@@ -345,6 +355,13 @@ const content = {
       subtitle:
         "Ich habe Back (von Personio übernommen) und Dentolo (von der Zurich Versicherung übernommen) mitgegründet. Seit 2004 entwickle ich Software und baue die Teams dahinter auf.",
     },
+    // Kennzahlen oben im gedruckten Lebenslauf
+    highlights: [
+      { value: "3", label: "Startups als CTO, alle übernommen" },
+      { value: "2", label: "Unternehmen mitgegründet" },
+      { value: "4", label: "Engineering-Teams bei Personio geleitet" },
+      { value: "20+", label: "Jahre Softwareentwicklung" },
+    ],
     footer: {
       text: "Erstellt mit ❤️ und Vanilla JavaScript",
     },
@@ -361,6 +378,9 @@ const content = {
       contactButton: "Lass es uns angehen!",
       closeMenu: "Menü schließen",
       printResume: "Lebenslauf drucken",
+      resume: "Lebenslauf",
+      experience: "Berufserfahrung",
+      volunteeringEducation: "Ehrenamt & Ausbildung",
       toggleMenu: "Menü umschalten",
       contactMe: "Kontaktiere mich",
     },
@@ -558,7 +578,7 @@ const content = {
         title: "Rotes Kreuz Freiwilliger",
         subtitle: "EMR & Einsatzfahrzeug-Fahrer",
         description:
-          "Trat dem Roten Kreuz bei und leitete ein Team für wöchentliche Straßenpatrouillen zur Betreuung obdachloser Menschen im Bezirk. Später Wechsel zum medizinischen Rettungsteam als EMR (Emergency Medical Responder) und Einsatzfahrzeug-Fahrer, jeden Wochenende als Freiwilliger im Einsatz bei Notfallsituationen mit dem Team, stationiert bei Pariser Feuerwachen.",
+          "Trat dem Roten Kreuz bei und leitete ein Team für wöchentliche Straßenpatrouillen zur Betreuung obdachloser Menschen im Bezirk. Später Wechsel zum medizinischen Rettungsteam als EMR (Emergency Medical Responder) und Einsatzfahrzeug-Fahrer, jedes Wochenende als Freiwilliger im Einsatz bei Notfallsituationen mit dem Team, stationiert bei Pariser Feuerwachen.",
         location: "Paris, Frankreich",
         category: "life",
         image: "images/life/redcross.svg",

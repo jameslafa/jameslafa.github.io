@@ -304,7 +304,10 @@ function renderSection(section) {
     mainContent.innerHTML = '';
 
     // Update HTML lang attribute
-    document.documentElement.lang = currentLang;
+    if (document.documentElement.lang !== currentLang) {
+        document.documentElement.lang = currentLang;
+        renderPrintResume();
+    }
 
     // Update page title
     const sectionTitle = content[currentLang].navigation[section] || content[currentLang].navigation.journey;
@@ -593,11 +596,6 @@ function createTimelineEntry(entry, index) {
     const category = entry.category || 'work';
     entryDiv.className = `timeline-entry timeline-entry-${category}`;
 
-    // Add printable attribute
-    if (entry.printable === false) {
-        entryDiv.dataset.printable = 'false';
-    }
-
     // Year badge (positioned on opposite side)
     const year = document.createElement('span');
     year.className = `timeline-year timeline-year-${category}`;
@@ -709,11 +707,6 @@ function createGroupEntry(entry, index) {
     const entryDiv = document.createElement('div');
     entryDiv.className = `timeline-entry timeline-group-entry timeline-entry-${category}`;
     entryDiv.dataset.expanded = entry.collapsed === false ? 'true' : 'false';
-
-    // Add printable attribute
-    if (entry.printable === false) {
-        entryDiv.dataset.printable = 'false';
-    }
 
     // Year badge (positioned on opposite side)
     const year = document.createElement('span');
@@ -954,3 +947,157 @@ function initBackToTop() {
 
 // Initialize back to top button
 initBackToTop();
+
+
+// Printable resume: built from content.js, newest job first. It is rendered ahead of
+// printing so its images are loaded in time; only the email waits for the print itself.
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    if (text) element.textContent = text;
+    return element;
+}
+
+
+function createResumeImage(src, className) {
+    const image = createElement('img', className);
+    image.src = src;
+    image.alt = '';
+    return image;
+}
+
+
+function createResumeEntry(entry) {
+    const article = createElement('article', `resume-entry resume-entry-${entry.category}`);
+
+    if (entry.image) {
+        article.appendChild(createResumeImage(entry.image, 'resume-entry-logo'));
+    }
+
+    const heading = createElement('div', 'resume-entry-heading');
+    heading.appendChild(createElement('h3', 'resume-entry-title', entry.title));
+    heading.appendChild(createElement('span', 'resume-entry-year', entry.year));
+    article.appendChild(heading);
+
+    const role = [entry.subtitle, entry.location].filter(Boolean).join(', ');
+    if (role) article.appendChild(createElement('p', 'resume-entry-role', role));
+
+    article.appendChild(createElement('p', 'resume-entry-text', entry.description || entry.summary));
+
+    // Grouped positions are reduced to one line each
+    if (entry.items) {
+        const list = createElement('ul', 'resume-entry-items');
+        [...entry.items].reverse().forEach(item => {
+            // "Client for Accenture" is already listed under Accenture
+            const client = item.title.replace(new RegExp(` \\S+ ${entry.title}$`), '');
+            const line = createElement('li', 'resume-entry-item');
+            line.appendChild(createElement('span', '', `${client}: ${item.subtitle}`));
+            if (item.year !== entry.year) {
+                line.appendChild(createElement('span', 'resume-entry-year', item.year));
+            }
+            list.appendChild(line);
+        });
+        article.appendChild(list);
+    }
+
+    return article;
+}
+
+
+function createResumeSection(title, children) {
+    const section = createElement('section', 'resume-section');
+    section.appendChild(createElement('h2', 'resume-section-title', title));
+    children.forEach(child => section.appendChild(child));
+    return section;
+}
+
+
+function createResumeRow(label, items) {
+    const row = createElement('div', 'resume-row');
+    row.appendChild(createElement('h3', 'resume-row-label', label));
+    row.appendChild(createElement('p', '', items.map(item => item.name || item).join(', ')));
+    return row;
+}
+
+
+function createResumeLanguage(lang) {
+    const item = createElement('div', 'resume-language');
+    item.appendChild(createElement('h3', 'resume-row-label', lang.name));
+
+    // Only notes starting with a CEFR level (A1 to C2) add something to the level itself
+    const level = /^[ABC][12]/.test(lang.note) ? `${lang.level} (${lang.note})` : lang.level;
+    item.appendChild(createElement('p', '', level));
+
+    const bar = createElement('div', 'resume-language-bar');
+    const fill = createElement('div', 'resume-language-fill');
+    fill.style.width = `${lang.proficiency}%`;
+    bar.appendChild(fill);
+    item.appendChild(bar);
+
+    return item;
+}
+
+
+function renderPrintResume() {
+    const { hero, highlights, labels, skills, languages, timeline } = content[currentLang];
+    const resume = document.getElementById('print-resume');
+
+    const header = createElement('header', 'resume-header');
+    header.appendChild(createElement('h1', 'resume-name', 'James Lafa'));
+    header.appendChild(createElement('p', 'resume-title', hero.title));
+    header.appendChild(createElement('p', 'resume-contact resume-email'));
+    header.appendChild(createElement('p', 'resume-contact', 'jameslafa.github.io'));
+
+    const figures = createElement('div', 'resume-highlights');
+    highlights.forEach(({ value, label }) => {
+        const figure = createElement('div', 'resume-highlight');
+        figure.appendChild(createElement('div', 'resume-highlight-value', value));
+        figure.appendChild(createElement('div', '', label));
+        figures.appendChild(figure);
+    });
+
+    const entries = timeline.filter(entry => entry.type !== 'closing' && entry.printable !== false).reverse();
+    const entriesOf = category => entries.filter(entry => entry.category === category).map(createResumeEntry);
+
+    const lifeSection = createResumeSection(labels.volunteeringEducation, entriesOf('life'));
+    lifeSection.classList.add('resume-section-life');
+
+    const skillSections = skills.categories.map(category => {
+        if (category.subcategories) {
+            return createResumeSection(category.name, category.subcategories.map(sub => createResumeRow(sub.name, sub.items)));
+        }
+        const tags = createElement('div', 'resume-tags');
+        category.items.forEach(item => tags.appendChild(createElement('span', 'resume-tag', item)));
+        return createResumeSection(category.name, [tags]);
+    });
+
+    const languageGrid = createElement('div', 'resume-languages');
+    languages.items.forEach(lang => languageGrid.appendChild(createResumeLanguage(lang)));
+
+    resume.replaceChildren(
+        header,
+        createElement('p', 'resume-summary', hero.subtitle),
+        figures,
+        createResumeSection(labels.experience, entriesOf('work')),
+        lifeSection,
+        ...skillSections,
+        createResumeSection(languages.title, [languageGrid])
+    );
+}
+
+
+// The title becomes the suggested PDF file name
+let screenTitle = '';
+
+window.addEventListener('beforeprint', () => {
+    screenTitle = document.title;
+    document.title = `James Lafa - ${content[currentLang].labels.resume}`;
+    document.querySelector('.resume-email').textContent = getEmail();
+});
+
+window.addEventListener('afterprint', () => {
+    document.title = screenTitle;
+    document.querySelector('.resume-email').textContent = '';
+});
+
+window.addEventListener('load', renderPrintResume);
