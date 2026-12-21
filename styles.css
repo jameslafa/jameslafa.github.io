@@ -258,16 +258,77 @@ body {
         background: linear-gradient(180deg, #0b1422 0%, #12294a 45%, #27578a 82%, #4a85bf 100%);
     }
 
-    /* The Dolomites; the same drawing closes the page, mirrored */
-    .hero::before,
-    .timeline-entry-closing::after {
-        content: '';
+    /* The Dolomites, see mountains.js. It sets --daylight (0 when the sun is down)
+       and --height (1 when the sun is high) */
+    .mountain-scene {
+        --lit-warm: calc(100% - var(--height) * 100%);
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .scene-mountains {
         position: absolute;
         right: 0;
         bottom: 0;
         width: max(100%, 1440px);
         height: 600px;
-        background: url('images/mountains.svg') right bottom / 100% 100% no-repeat;
+    }
+
+    .mirrored .scene-mountains {
+        right: auto;
+        left: 0;
+        transform: scaleX(-1);
+    }
+
+    .scene-day {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent, #1f5288 40%, #6aa5d6);
+        opacity: calc(var(--height) * 0.6);
+    }
+
+    .scene-sun {
+        --sun: color-mix(in srgb, #ffb58a var(--lit-warm), #fff3d6);
+        position: absolute;
+        width: 0;
+        height: 0;
+    }
+
+    .scene-sun::before,
+    .scene-sun::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .scene-sun::before {
+        --glow: color-mix(in srgb, #ff8f7c var(--lit-warm), #ffe2b0);
+        width: 900px;
+        height: 900px;
+        background: radial-gradient(closest-side,
+            color-mix(in srgb, var(--glow) 62%, transparent),
+            color-mix(in srgb, var(--glow) 34%, transparent) 20%,
+            color-mix(in srgb, var(--glow) 14%, transparent) 45%,
+            color-mix(in srgb, var(--glow) 4%, transparent) 72%,
+            transparent);
+    }
+
+    .scene-sun::after {
+        width: 64px;
+        height: 64px;
+        background: var(--sun);
+        box-shadow: 0 0 40px var(--sun);
+    }
+
+    .lit-top { stop-color: color-mix(in srgb, #f9c3a6 var(--lit-warm), #fff1dc); }
+    .lit-middle { stop-color: color-mix(in srgb, #d0949a var(--lit-warm), #dcc7bd); }
+    .lit-bottom { stop-color: color-mix(in srgb, #7a7ba0 var(--lit-warm), #8e9dbd); }
+
+    .glow {
+        opacity: var(--daylight);
     }
 
     .hero-content {
@@ -290,7 +351,7 @@ body {
     .hero-subtitle {
         max-width: 31em;
         margin-top: 24px;
-        color: #c9d8e8;
+        color: #dbe6f1;
         font-size: 1.2rem;
     }
 
@@ -500,12 +561,6 @@ body {
         text-align: center;
     }
 
-    .timeline-entry-closing::after {
-        transform: scaleX(-1);
-        right: auto;
-        left: 0;
-    }
-
     .closing-title {
         position: relative;
         font-size: clamp(2rem, 5vw, 3.2rem);
@@ -516,7 +571,6 @@ body {
 
     .timeline-entry-closing .btn {
         position: relative;
-        z-index: 1;
     }
 
     /* Skills and languages pages */
@@ -695,8 +749,7 @@ body {
         padding: 72px var(--page-gutter) 400px;
     }
 
-    .hero::before,
-    .timeline-entry-closing::after {
+    .scene-mountains {
         width: max(100%, 1000px);
         height: 440px;
     }
@@ -829,8 +882,7 @@ body {
         font-size: 1.1rem;
     }
 
-    .hero::before,
-    .timeline-entry-closing::after {
+    .scene-mountains {
         width: 820px;
         height: 350px;
     }

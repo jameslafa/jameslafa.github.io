@@ -355,6 +355,8 @@ function renderHero(container) {
     printButton.textContent = labels.printResume;
     printButton.addEventListener('click', () => window.print());
 
+    addMountainScene(section);
+
     container.appendChild(section);
 }
 
@@ -697,6 +699,7 @@ function createClosingEntry(entry) {
 
     entryDiv.appendChild(title);
     entryDiv.appendChild(contactButton);
+    addMountainScene(entryDiv, true);
 
     return entryDiv;
 }
