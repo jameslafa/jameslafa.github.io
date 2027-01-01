@@ -22,7 +22,7 @@ function getLanguageFromURL() {
 
 function getCurrentSection() {
     const hash = window.location.hash.substring(1);
-    const validSections = ['journey', 'skills', 'languages'];
+    const validSections = ['journey', 'skills', 'languages', 'books'];
     return validSections.includes(hash) ? hash : 'journey';
 }
 
@@ -324,6 +324,9 @@ function renderSection(section) {
         case 'languages':
             renderLanguagesSection(mainContent);
             break;
+        case 'books':
+            renderBooksSection(mainContent);
+            break;
         default:
             renderJourneySection(mainContent);
     }
@@ -556,6 +559,43 @@ function renderLanguagesSection(container) {
 
         section.appendChild(cardsContainer);
     }
+
+    container.appendChild(section);
+}
+
+
+function createBookCard(book) {
+    const card = createElement('a', 'book-card');
+    card.href = book.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+
+    // The title right next to it already describes the cover
+    const cover = createElement('img', 'book-cover');
+    cover.src = book.image;
+    cover.alt = '';
+    card.appendChild(cover);
+
+    const text = createElement('div', 'book-text');
+    text.appendChild(createElement('h4', 'book-title', book.title));
+    text.appendChild(createElement('p', 'book-author', book.author));
+    card.appendChild(text);
+
+    return card;
+}
+
+
+function renderBooksSection(container) {
+    const { title, years } = content[currentLang].books;
+    const section = createElement('section', 'content-section books-section');
+    section.appendChild(createSectionTitle(title));
+
+    years.forEach(({ year, items }) => {
+        section.appendChild(createElement('h3', 'book-year', year));
+        const cards = createElement('div', 'book-cards');
+        items.forEach(book => cards.appendChild(createBookCard(book)));
+        section.appendChild(cards);
+    });
 
     container.appendChild(section);
 }

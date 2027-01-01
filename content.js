@@ -20,6 +20,7 @@ const content = {
       journey: "Journey",
       skills: "Skills",
       languages: "Languages",
+      books: "Books",
     },
     labels: {
       seeDetails: "See details",
@@ -146,6 +147,116 @@ const content = {
           level: "Beginner",
           proficiency: 25,
           note: "A1/A2",
+        },
+      ],
+    },
+    books: {
+      title: "Favourite books",
+      years: [
+        {
+          year: "2026",
+          items: [
+            {
+              title: "Wild Dark Shore",
+              author: "Charlotte McConaghy",
+              image: "images/books/wild-dark-shore.jpg",
+              url: "https://openlibrary.org/works/OL42424992W",
+            },
+            {
+              title: "Les Rivières pourpres",
+              author: "Jean-Christophe Grangé",
+              image: "images/books/les-rivieres-pourpres.jpg",
+              url: "https://openlibrary.org/books/OL8888504M",
+            },
+            {
+              title: "À retardement",
+              author: "Franck Thilliez",
+              image: "images/books/a-retardement.jpg",
+              url: "https://openlibrary.org/books/OL64007564M",
+            },
+            {
+              title: "City of Thieves",
+              author: "David Benioff",
+              image: "images/books/city-of-thieves.jpg",
+              url: "https://openlibrary.org/books/OL11067225M",
+            },
+            {
+              title: "The Comfort Crisis",
+              author: "Michael Easter",
+              image: "images/books/the-comfort-crisis.jpg",
+              url: "https://openlibrary.org/books/OL32441583M",
+            },
+          ],
+        },
+        {
+          year: "2025",
+          items: [
+            {
+              title: "The Martian",
+              author: "Andy Weir",
+              image: "images/books/the-martian.jpg",
+              url: "https://openlibrary.org/books/OL32815550M",
+            },
+            {
+              title: "Project Hail Mary",
+              author: "Andy Weir",
+              image: "images/books/project-hail-mary.jpg",
+              url: "https://openlibrary.org/books/OL30036715M",
+            },
+            {
+              title: "Angor",
+              author: "Franck Thilliez",
+              image: "images/books/angor.jpg",
+              url: "https://openlibrary.org/books/OL33836492M",
+            },
+            {
+              title: "All the Devils",
+              author: "Barry Eisler",
+              image: "images/books/all-the-devils.jpg",
+              url: "https://openlibrary.org/books/OL27321265M",
+            },
+            {
+              title: "Gataca",
+              author: "Franck Thilliez",
+              image: "images/books/gataca.jpg",
+              url: "https://openlibrary.org/books/OL43972333M",
+            },
+          ],
+        },
+        {
+          year: "2024",
+          items: [
+            {
+              title: "La Faille",
+              author: "Franck Thilliez",
+              image: "images/books/la-faille.jpg",
+              url: "https://openlibrary.org/books/OL49230708M",
+            },
+            {
+              title: "Kingdom of the Blind",
+              author: "Louise Penny",
+              image: "images/books/kingdom-of-the-blind.jpg",
+              url: "https://openlibrary.org/books/OL28215598M",
+            },
+            {
+              title: "Livia Lone",
+              author: "Barry Eisler",
+              image: "images/books/livia-lone.jpg",
+              url: "https://openlibrary.org/works/OL20038347W",
+            },
+            {
+              title: "Le sens de nos pas",
+              author: "Claire Norton",
+              image: "images/books/le-sens-de-nos-pas.jpg",
+              url: "https://openlibrary.org/books/OL51735813M",
+            },
+            {
+              title: "The Way of Nagomi",
+              author: "Ken Mogi",
+              image: "images/books/the-way-of-nagomi.jpg",
+              url: "https://openlibrary.org/books/OL35857111M",
+            },
+          ],
         },
       ],
     },
@@ -369,6 +480,7 @@ const content = {
       journey: "Werdegang",
       skills: "Fähigkeiten",
       languages: "Sprachen",
+      books: "Bücher",
     },
     labels: {
       seeDetails: "Details anzeigen",
@@ -495,6 +607,116 @@ const content = {
           level: "Anfänger",
           proficiency: 25,
           note: "A1/A2",
+        },
+      ],
+    },
+    books: {
+      title: "Lieblingsbücher",
+      years: [
+        {
+          year: "2026",
+          items: [
+            {
+              title: "Wild Dark Shore",
+              author: "Charlotte McConaghy",
+              image: "images/books/wild-dark-shore.jpg",
+              url: "https://openlibrary.org/works/OL42424992W",
+            },
+            {
+              title: "Les Rivières pourpres",
+              author: "Jean-Christophe Grangé",
+              image: "images/books/les-rivieres-pourpres.jpg",
+              url: "https://openlibrary.org/books/OL8888504M",
+            },
+            {
+              title: "À retardement",
+              author: "Franck Thilliez",
+              image: "images/books/a-retardement.jpg",
+              url: "https://openlibrary.org/books/OL64007564M",
+            },
+            {
+              title: "City of Thieves",
+              author: "David Benioff",
+              image: "images/books/city-of-thieves.jpg",
+              url: "https://openlibrary.org/books/OL11067225M",
+            },
+            {
+              title: "The Comfort Crisis",
+              author: "Michael Easter",
+              image: "images/books/the-comfort-crisis.jpg",
+              url: "https://openlibrary.org/books/OL32441583M",
+            },
+          ],
+        },
+        {
+          year: "2025",
+          items: [
+            {
+              title: "The Martian",
+              author: "Andy Weir",
+              image: "images/books/the-martian.jpg",
+              url: "https://openlibrary.org/books/OL32815550M",
+            },
+            {
+              title: "Project Hail Mary",
+              author: "Andy Weir",
+              image: "images/books/project-hail-mary.jpg",
+              url: "https://openlibrary.org/books/OL30036715M",
+            },
+            {
+              title: "Angor",
+              author: "Franck Thilliez",
+              image: "images/books/angor.jpg",
+              url: "https://openlibrary.org/books/OL33836492M",
+            },
+            {
+              title: "All the Devils",
+              author: "Barry Eisler",
+              image: "images/books/all-the-devils.jpg",
+              url: "https://openlibrary.org/books/OL27321265M",
+            },
+            {
+              title: "Gataca",
+              author: "Franck Thilliez",
+              image: "images/books/gataca.jpg",
+              url: "https://openlibrary.org/books/OL43972333M",
+            },
+          ],
+        },
+        {
+          year: "2024",
+          items: [
+            {
+              title: "La Faille",
+              author: "Franck Thilliez",
+              image: "images/books/la-faille.jpg",
+              url: "https://openlibrary.org/books/OL49230708M",
+            },
+            {
+              title: "Kingdom of the Blind",
+              author: "Louise Penny",
+              image: "images/books/kingdom-of-the-blind.jpg",
+              url: "https://openlibrary.org/books/OL28215598M",
+            },
+            {
+              title: "Livia Lone",
+              author: "Barry Eisler",
+              image: "images/books/livia-lone.jpg",
+              url: "https://openlibrary.org/works/OL20038347W",
+            },
+            {
+              title: "Le sens de nos pas",
+              author: "Claire Norton",
+              image: "images/books/le-sens-de-nos-pas.jpg",
+              url: "https://openlibrary.org/books/OL51735813M",
+            },
+            {
+              title: "The Way of Nagomi",
+              author: "Ken Mogi",
+              image: "images/books/the-way-of-nagomi.jpg",
+              url: "https://openlibrary.org/books/OL35857111M",
+            },
+          ],
         },
       ],
     },
