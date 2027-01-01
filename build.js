@@ -26,11 +26,6 @@ function escapeHtml(text) {
 function renderTimelineEntry(entry) {
   const category = entry.category || 'work';
 
-  if (entry.type === 'closing') {
-    // Skip the closing scene for static HTML: it only holds the contact button
-    return '';
-  }
-
   if (entry.type === 'group') {
     return renderGroupEntry(entry);
   }
@@ -119,7 +114,6 @@ function renderJourneySection() {
   const en = content.en;
   const entriesHtml = en.timeline
     .map(entry => renderTimelineEntry(entry))
-    .filter(html => html !== '')
     .join('\n    ');
 
   return `<section class="hero">

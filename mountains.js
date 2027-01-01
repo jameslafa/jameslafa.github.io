@@ -75,7 +75,7 @@ function addMountainScene(container, mirrored = false) {
     const rightFaces = scene.querySelectorAll('.face-right');
     const shadows = scene.querySelectorAll('.cast-shadow');
     // Ranges give the box of each line of text, not of the whole block
-    const texts = [...container.querySelectorAll('h2, p, .btn, .closing-title')].map(element => {
+    const texts = [...container.querySelectorAll('h2, p, .btn')].map(element => {
         const range = document.createRange();
         range.selectNodeContents(element);
         return range;

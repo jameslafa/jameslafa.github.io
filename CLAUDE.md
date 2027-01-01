@@ -47,7 +47,7 @@
 ## Design
 
 - Blue color scheme (primary: #6ba3d6)
-- Green accent for life events
+- Orange accent for life events (same as the climbing holds on the Skills page)
 - Dark theme only
 - Smooth transitions and animations
 - Print-friendly layout

@@ -22,7 +22,7 @@ function getLanguageFromURL() {
 
 function getCurrentSection() {
     const hash = window.location.hash.substring(1);
-    const validSections = ['journey', 'skills', 'languages', 'books'];
+    const validSections = ['journey', 'skills', 'languages', 'books', 'games'];
     return validSections.includes(hash) ? hash : 'journey';
 }
 
@@ -325,7 +325,8 @@ function renderSection(section) {
             renderLanguagesSection(mainContent);
             break;
         case 'books':
-            renderBooksSection(mainContent);
+        case 'games':
+            renderShelfSection(mainContent, section);
             break;
         default:
             renderJourneySection(mainContent);
@@ -364,11 +365,24 @@ function renderHero(container) {
 }
 
 
-function createSectionTitle(text) {
-    const title = document.createElement('h2');
-    title.className = 'section-title';
-    title.textContent = text;
-    return title;
+// Title and personal line, on an illustrated banner for the pages that have a scene
+function renderPageHeader(container, section, name) {
+    const { title, description } = content[currentLang][name];
+    const header = createElement('div', 'page-header');
+    header.appendChild(createElement('h2', 'section-title', title));
+    header.appendChild(createElement('p', 'section-description', description));
+
+    if (!scenes[name]) {
+        section.appendChild(header);
+        return;
+    }
+
+    const banner = createElement('div', 'page-banner');
+    banner.innerHTML = scenes[name];
+    banner.appendChild(header);
+    container.appendChild(banner);
+
+    if (name === 'languages') startSplitFlapBoard(banner);
 }
 
 
@@ -397,204 +411,159 @@ function renderJourneySection(container) {
 }
 
 
-// Skill items are either a plain string or { name, note }
-function fillSkillItem(element, item) {
-    if (typeof item === 'string') {
-        element.textContent = item;
-        return;
-    }
+// A card per group of skills, with a climbing hold for each of them
+function createSkillRoutes({ subcategories }) {
+    const wall = createElement('div', 'skill-cards');
+    subcategories.forEach(({ name, items }) => {
+        const route = createElement('article', 'skill-card');
+        route.appendChild(createElement('h4', 'skill-card-name', name));
+        const holds = createElement('ul', 'skill-holds');
+        holds.append(...items.map(item => createElement('li', 'skill-hold', item)));
+        route.appendChild(holds);
+        wall.appendChild(route);
+    });
+    return wall;
+}
 
-    const name = document.createElement('div');
-    name.className = 'skill-grid-item-name';
-    name.textContent = item.name;
-    element.appendChild(name);
 
-    if (item.note) {
-        const note = document.createElement('div');
-        note.className = 'skill-grid-item-note';
-        note.textContent = item.note;
-        element.appendChild(note);
-    }
+function createSkillChips({ items }) {
+    const chips = createElement('ul', 'skill-chips');
+    chips.append(...items.map(item => createElement('li', 'skill-chip', item)));
+    return chips;
+}
+
+
+function createCertificationCards({ subcategories }) {
+    const emblems = {
+        rescue: '<path d="M15 5h10v10h10v10H25v10H15V25H5V15h10z" fill="currentColor"/>',
+        driving: '<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/><path d="M6.5 17q13.5-5 27 0M17 23l-5 8M23 23l5 8"/>',
+        climbing: '<path d="M4 34L16 10l7 13 4-6 9 17z"/>',
+    };
+
+    const cards = createElement('div', 'skill-cards skill-cards-three');
+    subcategories.forEach(({ name, card: type, items }) => {
+        const card = createElement('article', 'skill-card');
+        const heading = createElement('div', 'skill-card-heading');
+        heading.appendChild(createElement('h4', 'skill-card-name', name));
+        heading.insertAdjacentHTML('beforeend', `<svg class="skill-card-emblem" viewBox="0 0 40 40" aria-hidden="true">${emblems[type]}</svg>`);
+        card.appendChild(heading);
+
+        const list = createElement('ul', 'skill-certifications');
+        items.forEach(item => {
+            const entry = createElement('li', 'skill-certification', item.name);
+            if (item.note) entry.appendChild(createElement('p', 'skill-note', item.note));
+            list.appendChild(entry);
+        });
+        card.appendChild(list);
+        cards.appendChild(card);
+    });
+    return cards;
 }
 
 
 function renderSkillsSection(container) {
-    const section = document.createElement('section');
-    section.className = 'content-section skills-section';
-    section.appendChild(createSectionTitle(content[currentLang].skills.title));
+    const section = createElement('section', 'content-section skills-section');
+    renderPageHeader(container, section, 'skills');
 
-    // Create categories container
-    if (content[currentLang].skills?.categories) {
-        const categoriesContainer = document.createElement('div');
-        categoriesContainer.className = 'skills-categories';
-
-        content[currentLang].skills.categories.forEach((category, index) => {
-            const categoryCard = document.createElement('div');
-            categoryCard.className = 'skill-category-card';
-
-            // Category name
-            const categoryName = document.createElement('h2');
-            categoryName.className = 'skill-category-name';
-            categoryName.textContent = category.name;
-            categoryCard.appendChild(categoryName);
-
-            // Check if this category has subcategories
-            if (category.hasSubcategories && category.subcategories) {
-                // Render subcategories as cards with lists
-                const subcategoriesGrid = document.createElement('div');
-                subcategoriesGrid.className = 'subcategories-grid';
-
-                category.subcategories.forEach(subcategory => {
-                    const subcategoryCard = document.createElement('div');
-                    subcategoryCard.className = 'subcategory-card';
-
-                    const subcategoryName = document.createElement('h3');
-                    subcategoryName.className = 'subcategory-card-name';
-                    subcategoryName.textContent = subcategory.name;
-                    subcategoryCard.appendChild(subcategoryName);
-
-                    const itemsList = document.createElement('ul');
-                    itemsList.className = 'subcategory-items-list';
-
-                    subcategory.items.forEach(item => {
-                        const listItem = document.createElement('li');
-                        listItem.className = 'subcategory-item';
-                        fillSkillItem(listItem, item);
-                        itemsList.appendChild(listItem);
-                    });
-
-                    subcategoryCard.appendChild(itemsList);
-                    subcategoriesGrid.appendChild(subcategoryCard);
-                });
-
-                categoryCard.appendChild(subcategoriesGrid);
-            } else {
-                // Regular category without subcategories
-                const itemsGrid = document.createElement('div');
-                itemsGrid.className = 'skill-items-grid';
-
-                category.items.forEach(item => {
-                    const gridItem = document.createElement('div');
-                    gridItem.className = 'skill-grid-item';
-
-                    if (typeof item === 'string') {
-                        gridItem.classList.add('skill-chip');
-                    }
-                    fillSkillItem(gridItem, item);
-
-                    itemsGrid.appendChild(gridItem);
-                });
-
-                categoryCard.appendChild(itemsGrid);
-            }
-
-            categoriesContainer.appendChild(categoryCard);
-        });
-
-        section.appendChild(categoriesContainer);
-    }
+    const looks = { routes: createSkillRoutes, chips: createSkillChips, cards: createCertificationCards };
+    content[currentLang].skills.categories.forEach(category => {
+        section.appendChild(createElement('h3', 'skill-heading', category.name));
+        section.appendChild(looks[category.look](category));
+    });
 
     container.appendChild(section);
+}
+
+
+// A train ticket per language: its city from the banner, and the level as stops on a line
+function createLanguageTicket(lang) {
+    const ticket = createElement('article', 'ticket');
+
+    const view = createElement('div', 'ticket-view');
+    view.innerHTML = `
+        <svg viewBox="-55 84 110 162" preserveAspectRatio="xMidYMax" aria-hidden="true">
+            <rect x="-600" y="-200" width="1200" height="284" fill="#1d3a63"/>
+            <rect x="-600" y="84" width="1200" height="162" fill="url(#dusk)"/>
+            <use href="#city-${lang.city}" x="${-cityPositions[lang.city]}"/>
+            <rect x="-600" y="243" width="1200" height="5" fill="#0c1f36"/>
+        </svg>
+    `;
+
+    const details = createElement('div', 'ticket-details');
+    const heading = createElement('div', 'ticket-heading');
+    heading.appendChild(createElement('h3', 'ticket-name', lang.name));
+    heading.appendChild(createElement('span', 'ticket-flag', lang.flag));
+    details.appendChild(heading);
+    details.appendChild(createElement('p', 'ticket-level', lang.level));
+
+    const stops = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const reached = stops.indexOf(lang.stop);
+    const line = createElement('ol', 'ticket-line');
+    line.setAttribute('aria-hidden', 'true');
+    line.style.setProperty('--reached', reached / (stops.length - 1));
+    stops.forEach((stop, i) => {
+        const item = createElement('li', 'ticket-stop', stop);
+        if (i <= reached) item.classList.add('reached');
+        if (i === reached) item.classList.add('current');
+        line.appendChild(item);
+    });
+    details.appendChild(line);
+    details.appendChild(createElement('p', 'ticket-note', lang.note));
+
+    ticket.append(view, details);
+    return ticket;
 }
 
 
 function renderLanguagesSection(container) {
-    const section = document.createElement('section');
-    section.className = 'content-section languages-section';
-    section.appendChild(createSectionTitle(content[currentLang].languages.title));
+    const section = createElement('section', 'content-section languages-section');
+    renderPageHeader(container, section, 'languages');
 
-    // Create language cards container
-    if (content[currentLang].languages?.items) {
-        const cardsContainer = document.createElement('div');
-        cardsContainer.className = 'language-cards';
-
-        content[currentLang].languages.items.forEach(lang => {
-            const card = document.createElement('div');
-            card.className = 'language-card';
-
-            // Flag
-            const flag = document.createElement('div');
-            flag.className = 'language-flag';
-            flag.textContent = lang.flag;
-
-            // Language name
-            const name = document.createElement('h2');
-            name.className = 'language-name';
-            name.textContent = lang.name;
-
-            // Level
-            const level = document.createElement('div');
-            level.className = 'language-level';
-            level.textContent = lang.level;
-
-            // Progress bar
-            const progressContainer = document.createElement('div');
-            progressContainer.className = 'language-progress-container';
-
-            const progressBar = document.createElement('div');
-            progressBar.className = 'language-progress-bar';
-            progressBar.style.width = `${lang.proficiency}%`;
-
-            progressContainer.appendChild(progressBar);
-
-            // Note
-            if (lang.note) {
-                const note = document.createElement('div');
-                note.className = 'language-note';
-                note.textContent = lang.note;
-                card.appendChild(flag);
-                card.appendChild(name);
-                card.appendChild(level);
-                card.appendChild(progressContainer);
-                card.appendChild(note);
-            } else {
-                card.appendChild(flag);
-                card.appendChild(name);
-                card.appendChild(level);
-                card.appendChild(progressContainer);
-            }
-
-            cardsContainer.appendChild(card);
-        });
-
-        section.appendChild(cardsContainer);
-    }
+    const tickets = createElement('div', 'tickets');
+    tickets.append(...content[currentLang].languages.items.map(createLanguageTicket));
+    section.appendChild(tickets);
 
     container.appendChild(section);
 }
 
 
-function createBookCard(book) {
-    const card = createElement('a', 'book-card');
-    card.href = book.url;
+// Books and games: covers grouped by year
+function createShelfCard(item) {
+    const card = createElement('a', 'shelf-card');
+    card.href = item.url;
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
 
     // The title right next to it already describes the cover
-    const cover = createElement('img', 'book-cover');
-    cover.src = book.image;
+    const cover = createElement('img', 'shelf-cover');
+    cover.src = item.image;
     cover.alt = '';
     card.appendChild(cover);
 
-    const text = createElement('div', 'book-text');
-    text.appendChild(createElement('h4', 'book-title', book.title));
-    text.appendChild(createElement('p', 'book-author', book.author));
+    const text = createElement('div', 'shelf-text');
+    text.appendChild(createElement('h4', 'shelf-title', item.title));
+    text.appendChild(createElement('p', 'shelf-creator', item.author || item.studio));
+    if (item.description) text.appendChild(createElement('p', 'shelf-description', item.description));
     card.appendChild(text);
 
     return card;
 }
 
 
-function renderBooksSection(container) {
-    const { title, years } = content[currentLang].books;
-    const section = createElement('section', 'content-section books-section');
-    section.appendChild(createSectionTitle(title));
+function renderShelfSection(container, name) {
+    const section = createElement('section', `content-section ${name}-section`);
+    renderPageHeader(container, section, name);
 
-    years.forEach(({ year, items }) => {
-        section.appendChild(createElement('h3', 'book-year', year));
-        const cards = createElement('div', 'book-cards');
-        items.forEach(book => cards.appendChild(createBookCard(book)));
-        section.appendChild(cards);
+    content[currentLang][name].years.forEach(({ year, items }) => {
+        const [favourite, ...others] = items.map(createShelfCard);
+        favourite.classList.add('shelf-favourite');
+
+        const cards = createElement('div', 'shelf-cards');
+        cards.append(...others);
+
+        const shelf = createElement('div', 'shelf');
+        shelf.append(favourite, cards);
+        section.append(createElement('h3', 'shelf-year', year), shelf);
     });
 
     container.appendChild(section);
@@ -615,6 +584,7 @@ function renderTimeline() {
         const entryElement = createTimelineEntry(entry, index);
         timelineContainer.appendChild(entryElement);
     });
+    timelineContainer.appendChild(createClosingScene());
 
     // Re-initialize scroll animations for new elements
     initScrollAnimations();
@@ -627,11 +597,6 @@ function createTimelineEntry(entry, index) {
     // Check if this is a group entry
     if (entry.type === 'group') {
         return createGroupEntry(entry, index);
-    }
-
-    // Check if this is the closing scene
-    if (entry.type === 'closing') {
-        return createClosingEntry(entry);
     }
 
     // Regular event entry (with optional category)
@@ -724,24 +689,10 @@ function createTimelineEntry(entry, index) {
 }
 
 
-function createClosingEntry(entry) {
-    const entryDiv = document.createElement('div');
-    entryDiv.className = 'timeline-entry timeline-entry-closing';
-
-    const title = document.createElement('div');
-    title.className = 'closing-title';
-    title.textContent = entry.year;
-
-    const contactButton = document.createElement('button');
-    contactButton.className = 'btn btn-primary';
-    contactButton.textContent = content[currentLang].labels.contactButton;
-    contactButton.addEventListener('click', openEmailClient);
-
-    entryDiv.appendChild(title);
-    entryDiv.appendChild(contactButton);
-    addMountainScene(entryDiv, true);
-
-    return entryDiv;
+function createClosingScene() {
+    const scene = createElement('div', 'timeline-entry timeline-entry-closing');
+    addMountainScene(scene, true);
+    return scene;
 }
 
 
@@ -1030,7 +981,7 @@ function createResumeEntry(entry) {
     // Grouped positions are reduced to one line each
     if (entry.items) {
         const list = createElement('ul', 'resume-entry-items');
-        [...entry.items].reverse().forEach(item => {
+        entry.items.forEach(item => {
             // "Client for Accenture" is already listed under Accenture
             const client = item.title.replace(new RegExp(` \\S+ ${entry.title}$`), '');
             const line = createElement('li', 'resume-entry-item');
@@ -1099,7 +1050,7 @@ function renderPrintResume() {
         figures.appendChild(figure);
     });
 
-    const entries = timeline.filter(entry => entry.type !== 'closing' && entry.printable !== false).reverse();
+    const entries = timeline.filter(entry => entry.printable !== false);
     const entriesOf = category => entries.filter(entry => entry.category === category).map(createResumeEntry);
 
     const lifeSection = createResumeSection(labels.volunteeringEducation, entriesOf('life'));
